@@ -34,7 +34,8 @@ void solve(int n, double l, double w){
     double current_end = 0.0;
     double best_end = 0.0;
 
-    for(int i = 0; i < intervals.size(); i++){
+    int num_intervals = static_cast<int>(intervals.size());
+    for(int i = 0; i < num_intervals; i++){
         if (current_end >= l) break;
 
         if(intervals[i].left > current_end){

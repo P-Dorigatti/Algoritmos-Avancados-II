@@ -29,7 +29,8 @@ bool tenta_agrupar(const vector<int>& pedacos, vector<bool>& visitado, int alvo,
         return tenta_agrupar(pedacos, visitado, alvo, 0, 0, grupos_restantes - 1);
     }
 
-    for (int i = indice_atual; i < pedacos.size(); i++) {
+    int n = static_cast<int>(pedacos.size());
+    for (int i = indice_atual; i < n; i++) {
         if (visitado[i] || soma_atual + pedacos[i] > alvo) {
             continue;
         }
@@ -43,7 +44,7 @@ bool tenta_agrupar(const vector<int>& pedacos, vector<bool>& visitado, int alvo,
         if (soma_atual == 0) break;
         if (soma_atual + pedacos[i] == alvo) break;
 
-        while (i + 1 < pedacos.size() && pedacos[i] == pedacos[i + 1]) {
+        while (i + 1 < n && pedacos[i] == pedacos[i + 1]) {
             i++;
         }
     }

@@ -18,7 +18,7 @@ void add_edge(int u, int v, long long c){
     cap[u][v] += c;
 }
 
-long long bfs(int s, int t, int total_nodes, vector<int>& parent){
+long long bfs(int s, int t, vector<int>& parent){
     fill(parent.begin(), parent.end(), -1);
     parent[s] = -2;
 
@@ -50,7 +50,7 @@ long long edmonds_karp(int s, int t, int total_nodes){
     vector<int> parent(total_nodes);
     long long new_flow;
 
-    while((new_flow = bfs(s, t, total_nodes, parent)) > 0){
+    while((new_flow = bfs(s, t, parent)) > 0){
         max_flow += new_flow;
 
         int curr = t;

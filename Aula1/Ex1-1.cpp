@@ -21,9 +21,10 @@ int calcular_distancia_hamming(string str1, string str2){
     diferenca_tamanho = abs(diferenca_tamanho);
     int menor_distancia = -1;
 
+    int menor_len = static_cast<int>(menor_igual_string.length());
     for(int i = 0; i < diferenca_tamanho + 1; i++){
         int distancia = 0;
-        for(int j = 0; j < menor_igual_string.length(); j++){
+        for(int j = 0; j < menor_len; j++){
             if(maior_igual_string[i+j] != menor_igual_string[j]){
                 distancia += 1;
             }
